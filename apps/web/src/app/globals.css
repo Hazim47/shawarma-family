@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --page: 247 247 245;     /* #F7F7F5 */
+  --surface: 255 255 255;
+  --surface-2: 241 241 238;
+  --fg: 17 17 17;          /* #111111 */
+  --fg-muted: 110 110 110;
+  --line: 224 224 220;
+}
+.dark {
+  --page: 17 17 17;
+  --surface: 26 26 26;     /* #1A1A1A */
+  --surface-2: 34 34 34;
+  --fg: 255 255 255;
+  --fg-muted: 160 160 160; /* contrast ≥ 4.5 on #1A1A1A */
+  --line: 52 52 52;
+}
+
+/* Smooth theme transition; disabled for users who prefer reduced motion. */
+html { transition: background-color 300ms ease, color 300ms ease; }
+@media (prefers-reduced-motion: reduce) { html, * { transition-duration: 0ms !important; animation-duration: 0ms !important; } }
+
+html { -webkit-tap-highlight-color: transparent; }
+body { @apply bg-page text-fg antialiased; overflow-x: hidden; }
+html[lang='ar'] body { font-family: 'Cairo', 'Tajawal', system-ui, sans-serif; }
+html[lang='en'] body { font-family: 'Inter', system-ui, sans-serif; }
+
+:focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-page; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
